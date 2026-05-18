@@ -18,7 +18,6 @@ public class SearchPage extends BasePage {
     private final String DATA_RANGE_PICKER_INPUT = "//div[@data-test-id-qa='date-range-picker-input']";
     private final String DATA_TODAY_BUTTON = "//button[contains(@aria-label, 'Today')]";
     private final String SUCHEN_SUBMIT_BUTTON = "//button[@data-test-id-qa='submit']";
-    private final String RESULT_LIST_CONTENT_CONTAINER = "//div[@data-test-id-qa='results-list-content-container']/div";
     private final String INTELLIGENT_FILTER_INPUT = "//textarea[@class='a27f8c739-textArea']";
     private final String HOTEL_NAME = "//span[@data-test-id-qa='hotel-name']";
     private final String OPTION_MAX_5_KM = "//div[contains(@data-label,'5 km')]";

@@ -3,6 +3,7 @@ package de.check24.tests.ui;
 import de.check24.tests.ui.base.BaseUITest;
 import de.check24.ui.pages.home.HomePage;
 import de.check24.ui.pages.search.SearchPage;
+import io.qameta.allure.Step;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -24,6 +25,7 @@ public class SearchTest extends BaseUITest {
     }
 
     @Test
+    @Step
     @DisplayName("SP115-Search city:'Bremen',filter Intelligente:'Dachterrasse'")
     public void testSP115() {
         searchPage.setDestinationInput("Bremen");
@@ -40,6 +42,7 @@ public class SearchTest extends BaseUITest {
     }
 
     @Test
+    @Step
     @DisplayName("SP112 - The search results include 'motel'")
     public void testSP112() {
         searchPage.setDestinationInput("Hamburg");
@@ -56,6 +59,7 @@ public class SearchTest extends BaseUITest {
     }
 
     @Test
+    @Step
     @DisplayName("SP113 - 'Entfernung Zentrum' Filter")
     public void testSP113() {
         searchPage.setDestinationInput("Köln");
@@ -76,6 +80,7 @@ public class SearchTest extends BaseUITest {
     }
 
     @Test
+    @Step
     @DisplayName("SP111-Search city: 'Berlin', filter Ihr Budget (pro Nacht)")
     void testSP111() {
         searchPage.setDestinationInput("Berlin");
@@ -95,6 +100,7 @@ public class SearchTest extends BaseUITest {
     }
 
     @Test
+    @Step
     @DisplayName("SP116 - The 'Gästebewertung' filter is working correctly")
     public void testSP116() {
         searchPage.setDestinationInput("Mallorca");

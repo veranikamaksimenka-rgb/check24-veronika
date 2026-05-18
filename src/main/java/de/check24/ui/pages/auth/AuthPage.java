@@ -1,7 +1,6 @@
 package de.check24.ui.pages.auth;
 
 import de.check24.ui.pages.base.BasePage;
-
 import static de.check24.ui.driver.Driver.clickElementInShadowRoot;
 
 public class AuthPage extends BasePage {
