@@ -20,7 +20,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="template" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -55,7 +55,6 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
     "last_opened_file_path": "C:/Users/Вероника/IdeaProjects/check24-veronika"
   }
 }]]></component>
@@ -95,6 +94,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.HomeTest.testHomepageOpen" />
+        <item itemvalue="JUnit.HomeTest.testHomepageOpen" />
+        <item itemvalue="JUnit.HomeTest.testHomepageOpen" />
         <item itemvalue="JUnit.HomeTest.testHomepageOpen" />
       </list>
     </recent_temporary>
