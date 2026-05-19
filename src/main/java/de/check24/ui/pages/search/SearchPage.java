@@ -2,12 +2,18 @@ package de.check24.ui.pages.search;
 
 import de.check24.ui.driver.Driver;
 import de.check24.ui.pages.base.BasePage;
-
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import java.math.BigDecimal;
+import java.time.Duration;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
-import static de.check24.ui.driver.Driver.getTexts;
-import static de.check24.ui.driver.Driver.waitAndClick;
+import static de.check24.ui.driver.Driver.*;
 
 public class SearchPage extends BasePage {
     private final int CENTOS_IN_EURO = 100;
@@ -34,6 +40,8 @@ public class SearchPage extends BasePage {
     private final String RESULTS_LIST_DISTANCE_HINT = "//span[@data-test-id-qa='results-list-distance-hint']";
     private final String LOYALTY_LOGIN_TEASER_CLOSE_ICON = "//div[contains(@class, 'closeIconContainer')]";
     private final String FILTER_CHIP = "//div[@data-test-id-qa='filter-chip']";
+    private static final String CLOSE_AD_BUTTON = "//div[contains(@class, 'close')]";
+    private static final String HOTEL_LOCATIONS = "//*[@class='hotel-location']";
 
     public void clickSplashScreenButtonClose() {
         try {
@@ -195,5 +203,25 @@ public class SearchPage extends BasePage {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    public void clickCookieConsentButton() {
+        try {
+            log.info("Пытаемся закрыть окно...");
+            waitAndClick(CLOSE_AD_BUTTON);
+            log.info("Рекламное окно закрыто.");
+        } catch (Exception e) {
+            log.warn("Рекламное окно не появилось");
+        }
+    }
+
+    public void clickTomorrowDate() {
+        String tomorrowDate = LocalDate.now().plusDays(1).toString();
+        String tomorrowXpath = "//td[@data-day='" + tomorrowDate + "']";
+        waitAndClick(tomorrowXpath);
+    }
+
+    public List<String> getHotelLocations() {
+        return getTexts(HOTEL_LOCATIONS);
     }
 }

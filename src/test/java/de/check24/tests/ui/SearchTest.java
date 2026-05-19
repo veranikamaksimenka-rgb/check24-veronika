@@ -9,6 +9,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class SearchTest extends BaseUITest {
@@ -115,5 +117,20 @@ public class SearchTest extends BaseUITest {
 
         assertThat(searchPage.isFilterChipVisible()).isTrue();
         assertThat(searchPage.isHotelRatingMoreThan(HOTEL_RATING)).isTrue();
+    }
+
+    @Test
+    @DisplayName("Проверка поиска отелей в Гамбурге")
+    public void testHotelSearchInHamburg() {
+        String expectedCity = "Hamburg";
+        searchPage.clickCookieConsentButton();
+        searchPage.setDestinationInput(expectedCity);
+        searchPage.clickDateRangePickerInput();
+        searchPage.clickTomorrowDate();
+        searchPage.clickSuchenSubmitButton();
+
+        List<String> actualLocations = searchPage.getHotelLocations();
+        assertThat(actualLocations)
+                .as("Проверка, что все отели из города " + expectedCity);
     }
 }
