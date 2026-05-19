@@ -22,7 +22,6 @@ public class HomeTest {
     @Test
     @DisplayName("Проверка поиска")
     public void test001(){
-
         driver.get("https://7745.by/");
         homePage.closeCookieButton();
         homePage.closeCookieNextButton();
@@ -30,11 +29,13 @@ public class HomeTest {
         homePage.clickSearch();
         List<String> results = homePage.getAllCardTexts();
 
-        Assertions.assertFalse(results.isEmpty(), "Список пустой");
-        for (String cardText : results) {
-            Assertions.assertTrue(cardText.toLowerCase().contains("лопата".toLowerCase()),
-                    "В карточке не найдено слово '" + "лопата" + "'. Текст карточки: " + cardText);
-        }
+
+        Assertions.assertAll("Проверка всех карточек",
+                () -> Assertions.assertFalse(results.isEmpty(), "Список пустой"),
+                () -> results.forEach(cardText ->
+                        Assertions.assertTrue(cardText.toLowerCase().contains("лопата"),
+                                "Слово 'лопата' не найдено в: " + cardText))
+        );
     }
 
     @AfterEach
