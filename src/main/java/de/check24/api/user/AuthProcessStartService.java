@@ -12,7 +12,6 @@ public class AuthProcessStartService {
     private String body;
     private Response response;
 
-
     public void setHeaders(Map<String, String> headers) {
         this.headers = headers;
     }
